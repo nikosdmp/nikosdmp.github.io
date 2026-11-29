@@ -296,6 +296,12 @@
       font-weight: 500;
     }
 
+    .card-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
     .card a {
       align-self: flex-start;
       color: var(--accent);
@@ -429,6 +435,22 @@
     <h2>Featured Projects</h2>
     <div class="projects">
 
+      <div class="card" id="aekvolleyleague">
+        <i class="fas fa-volleyball card-icon"></i>
+        <h3>AEK Volley League</h3>
+        <p>A full-stack volleyball league management system built with PHP and MySQL. Features role-based access control, automated round-robin fixture generation, dynamic standings, and a RESTful JSON API.</p>
+        <div class="card-tags">
+          <span>PHP</span>
+          <span>MySQL</span>
+          <span>REST API</span>
+          <span>AJAX</span>
+        </div>
+        <div class="card-links">
+          <a href="http://volleyballweb.wuaze.com" target="_blank">Live Demo <i class="fas fa-chevron-right" style="font-size: 11px;"></i></a>
+          <a href="https://github.com/nikosdmp/volleyballweb" target="_blank">View Repository <i class="fas fa-chevron-right" style="font-size: 11px;"></i></a>
+        </div>
+      </div>
+
       <div class="card" id="starwarsmazegame">
         <i class="fas fa-gamepad card-icon"></i>
         <h3>StarWarsMazeGame</h3>
@@ -438,7 +460,9 @@
           <span>Algorithms</span>
           <span>File I/O</span>
         </div>
-        <a href="https://github.com/nikosdmp/StarWarsMazeGame" target="_blank">View Repository <i class="fas fa-chevron-right" style="font-size: 11px;"></i></a>
+        <div class="card-links">
+          <a href="https://github.com/nikosdmp/StarWarsMazeGame" target="_blank">View Repository <i class="fas fa-chevron-right" style="font-size: 11px;"></i></a>
+        </div>
       </div>
 
       <div class="card" id="billionaireslist">
@@ -450,7 +474,9 @@
           <span>C</span>
           <span>Data Structures</span>
         </div>
-        <a href="https://github.com/nikosdmp/BillionairesListManager" target="_blank">View Repository <i class="fas fa-chevron-right" style="font-size: 11px;"></i></a>
+        <div class="card-links">
+          <a href="https://github.com/nikosdmp/BillionairesListManager" target="_blank">View Repository <i class="fas fa-chevron-right" style="font-size: 11px;"></i></a>
+        </div>
       </div>
 
     </div>
