@@ -78,7 +78,8 @@
       z-index: 1000;
       display: flex;
       justify-content: center;
-      gap: 32px;
+      flex-wrap: wrap;
+      gap: 28px;
     }
 
     nav a {
@@ -342,7 +343,7 @@
       text-decoration: underline;
     }
 
-    /* --- Certifications --- */
+    /* --- Certifications & Volunteering Cards --- */
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -365,6 +366,14 @@
       transform: translateY(-3px);
       background: rgba(255, 255, 255, 0.06);
       border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .cert-card.no-file {
+      cursor: default;
+    }
+
+    .cert-card.no-file:hover {
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
     .cert-header {
@@ -628,11 +637,11 @@
         font-size: 18px;
       }
       nav {
-        gap: 15px;
-        padding: 16px 10px;
+        gap: 11px;
+        padding: 15px 10px;
       }
       nav a {
-        font-size: 12.5px;
+        font-size: 11.5px;
       }
       section {
         padding: 80px 20px;
@@ -647,6 +656,7 @@
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#certifications">Certifications</a>
+    <a href="#volunteering">Volunteering</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -879,14 +889,14 @@
         </div>
       </div>
 
-      <div class="cert-card" onclick="openCertModal('Digital Skills & AI in Job Search', 'certificates/uop-digital-skills-ai.pdf')">
+      <div class="cert-card" onclick="openCertModal('How Digital Skills and Artificial Intelligence Support the Job Search', 'certificates/uop-digital-skills-ai.pdf')">
         <div>
           <div class="cert-header">
             <i class="fa-solid fa-building-columns"></i>
             <span class="cert-date">Nov 2025</span>
           </div>
-          <h3>Digital Skills &amp; AI in Job Search</h3>
-          <div class="cert-issuer">University of Peloponnese · Career Office</div>
+          <h3>How Digital Skills and Artificial Intelligence Support the Job Search</h3>
+          <div class="cert-issuer">University of the Peloponnese · Career Office</div>
         </div>
         <div class="cert-footer">
           <span class="cert-meta">Certificate of Attendance</span>
@@ -909,13 +919,13 @@
         </div>
       </div>
 
-      <div class="cert-card" onclick="openCertModal('Build Your Generative AI Productivity Skills', 'certificates/linkedin-generative-ai.pdf')">
+      <div class="cert-card" onclick="openCertModal('Build Your Generative AI Productivity Skills with Microsoft and LinkedIn', 'certificates/linkedin-generative-ai.pdf')">
         <div>
           <div class="cert-header">
             <i class="fa-brands fa-linkedin"></i>
             <span class="cert-date">Apr 2025</span>
           </div>
-          <h3>Build Your Generative AI Productivity Skills</h3>
+          <h3>Build Your Generative AI Productivity Skills with Microsoft and LinkedIn</h3>
           <div class="cert-issuer">Microsoft &amp; LinkedIn Learning</div>
         </div>
         <div class="cert-footer">
@@ -924,7 +934,7 @@
         </div>
       </div>
 
-      <div class="cert-card" onclick="openCertModal('Microsoft Azure AI Essentials Professional Certificate', 'certificates/linkedin-azure-ai-essentials.pdf')">
+      <div class="cert-card" onclick="openCertModal('Microsoft Azure AI Essentials Professional Certificate by Microsoft and LinkedIn', 'certificates/linkedin-azure-ai-essentials.pdf')">
         <div>
           <div class="cert-header">
             <i class="fa-brands fa-microsoft"></i>
@@ -954,13 +964,13 @@
         </div>
       </div>
 
-      <div class="cert-card" onclick="openCertModal('Understanding Machine Learning', 'certificates/google-understanding-ml.pdf')">
+      <div class="cert-card" onclick="openCertModal('Machine Learning', 'certificates/google-understanding-ml.pdf')">
         <div>
           <div class="cert-header">
             <i class="fa-brands fa-google"></i>
             <span class="cert-date">Mar 2025</span>
           </div>
-          <h3>Understanding Machine Learning</h3>
+          <h3>Machine Learning</h3>
           <div class="cert-issuer">Grow with Google</div>
         </div>
         <div class="cert-footer">
@@ -979,7 +989,22 @@
           <div class="cert-issuer">Microsoft</div>
         </div>
         <div class="cert-footer">
-          <span class="cert-meta">Certification Badge</span>
+          <span class="cert-meta">ID: wC5mp-48DB</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Career Essentials in Generative AI by Microsoft and LinkedIn', 'certificates/linkedin-career-essentials-ai.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-brands fa-microsoft"></i>
+            <span class="cert-date">Dec 2024</span>
+          </div>
+          <h3>Career Essentials in Generative AI by Microsoft and LinkedIn</h3>
+          <div class="cert-issuer">Microsoft &amp; LinkedIn Learning</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Learning Path Certificate</span>
           <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
         </div>
       </div>
@@ -999,12 +1024,108 @@
         </div>
       </div>
 
+      <div class="cert-card no-file">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-language"></i>
+            <span class="cert-date">C2 Level</span>
+          </div>
+          <h3>LRN Level 3 Certificate in ESOL International (CEF C2)</h3>
+          <div class="cert-issuer">Learning Resource Network (LRN)</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">English Proficiency · CEFR C2</span>
+        </div>
+      </div>
+
     </div>
 
     <div class="cert-verify">
       <a href="https://www.linkedin.com/in/nikos-dimopoulos-487606310/details/certifications/" target="_blank">
         Verify Credentials on LinkedIn <i class="fas fa-chevron-right" style="font-size: 11px;"></i>
       </a>
+    </div>
+  </section>
+
+  <section id="volunteering">
+    <h2>Volunteering</h2>
+    <div class="cert-grid">
+
+      <div class="cert-card" onclick="openCertModal('Conference Volunteer — Student Conference on Informatics & Telecommunications', 'certificates/volunteer-conference-2026.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-handshake-angle"></i>
+            <span class="cert-date">Jun 2026 – Present</span>
+          </div>
+          <h3>Conference Volunteer</h3>
+          <div class="cert-issuer">Student Conference on Informatics &amp; Telecommunications</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Science &amp; Technology</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Organizing Team Member — Career & Networking Day (2026)', 'certificates/volunteer-career-day-2026.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-users-gear"></i>
+            <span class="cert-date">Mar 2026 – Present</span>
+          </div>
+          <h3>Organizing Team Member — Career &amp; Networking Day</h3>
+          <div class="cert-issuer">Dept. of Informatics &amp; Telecommunications, University of the Peloponnese</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Science &amp; Technology</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Organizing Team Member — Student Conference (2025)', 'certificates/volunteer-student-conference-2025.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-users-gear"></i>
+            <span class="cert-date">Jun 2025 – Present</span>
+          </div>
+          <h3>Organizing Team Member — Student Conference</h3>
+          <div class="cert-issuer">Dept. of Informatics &amp; Telecommunications, University of the Peloponnese</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Science &amp; Technology</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Organizing Team Member — Career & Networking Day (2025)', 'certificates/volunteer-career-day-2025.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-users-gear"></i>
+            <span class="cert-date">Mar 2025 – Present</span>
+          </div>
+          <h3>Organizing Team Member — Career &amp; Networking Day</h3>
+          <div class="cert-issuer">Dept. of Informatics &amp; Telecommunications, University of the Peloponnese</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Science &amp; Technology</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Judge — Panhellenic STEM Competition', 'certificates/volunteer-stem-judge-2025.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-award"></i>
+            <span class="cert-date">Mar 2025 – Present</span>
+          </div>
+          <h3>Judge — Panhellenic STEM Competition</h3>
+          <div class="cert-issuer">STEM Education Hellas</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Science &amp; Technology</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
     </div>
   </section>
 
