@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nikos Dimopoulos | Portfolio</title>
+  <title>Nikolaos Dimopoulos | Portfolio</title>
 
-  <meta name="title" content="Nikos Dimopoulos | Portfolio">
+  <meta name="title" content="Nikolaos Dimopoulos | Portfolio">
   <meta name="description" content="Computer Science student passionate about coding, building robust logic, and solving complex problems.">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nikosdmp.github.io/">
-  <meta property="og:title" content="Nikos Dimopoulos | Portfolio">
+  <meta property="og:title" content="Nikolaos Dimopoulos | Portfolio">
   <meta property="og:description" content="Computer Science student. Passionate about coding, building robust logic, and solving complex problems.">
   <meta property="og:image" content="https://nikosdmp.github.io/preview.png">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nikosdmp.github.io/">
-  <meta property="twitter:title" content="Nikos Dimopoulos | Portfolio">
+  <meta property="twitter:title" content="Nikolaos Dimopoulos | Portfolio">
   <meta property="twitter:description" content="Computer Science student. Passionate about coding, building robust logic, and solving complex problems.">
   <meta property="twitter:image" content="https://nikosdmp.github.io/preview.png">
 
@@ -70,7 +70,7 @@
       position: fixed;
       top: 0;
       width: 100%;
-      padding: 18px 0;
+      padding: 18px 16px;
       background: rgba(3, 11, 26, 0.68);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -78,7 +78,7 @@
       z-index: 1000;
       display: flex;
       justify-content: center;
-      gap: 35px;
+      gap: 32px;
     }
 
     nav a {
@@ -109,7 +109,6 @@
       animation: fadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    /* Πολύ διακριτική καμπύλη φωτός μόνο στο Hero */
     .hero-accent {
       position: absolute;
       inset: 0;
@@ -265,7 +264,7 @@
     /* --- Projects --- */
     .projects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 28px;
     }
 
@@ -343,6 +342,235 @@
       text-decoration: underline;
     }
 
+    /* --- Certifications --- */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .cert-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 24px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .cert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .cert-header i {
+      font-size: 20px;
+      color: var(--text-main);
+      opacity: 0.9;
+    }
+
+    .cert-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 11px;
+      border-radius: 980px;
+      font-weight: 500;
+    }
+
+    .cert-card h3 {
+      font-size: 17.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .cert-issuer {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cert-meta {
+      font-size: 11.5px;
+      color: rgba(148, 163, 184, 0.78);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cert-view-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .cert-card:hover .cert-view-btn {
+      text-decoration: underline;
+    }
+
+    .cert-verify {
+      text-align: center;
+      margin-top: 34px;
+    }
+
+    .cert-verify a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .cert-verify a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Certificate Popup Modal --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 17, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #071328;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(3, 11, 26, 0.6);
+    }
+
+    .modal-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-open-link {
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .modal-open-link:hover {
+      text-decoration: underline;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #020814;
+      min-height: 260px;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 74vh;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 74vh;
+      border: none;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
     /* --- Contact & Footer --- */
     #contact {
       text-align: center;
@@ -386,7 +614,7 @@
 
     /* --- Animations --- */
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -400,7 +628,11 @@
         font-size: 18px;
       }
       nav {
-        gap: 22px;
+        gap: 15px;
+        padding: 16px 10px;
+      }
+      nav a {
+        font-size: 12.5px;
       }
       section {
         padding: 80px 20px;
@@ -414,11 +646,11 @@
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
   </nav>
 
   <header id="home">
-    <!-- Διακριτικές στατικές γραμμές φωτός μόνο στο Hero -->
     <svg class="hero-accent" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="subtleGold" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -453,7 +685,7 @@
       <div class="skill-tag"><i class="fa-solid fa-c"></i> C</div>
       <div class="skill-tag"><i class="fa-brands fa-python"></i> Python</div>
       <div class="skill-tag"><i class="fa-brands fa-linux"></i> Linux</div>
-      <div class="skill-tag"><i class="fa-brands fa-git-alt"></i> Git & GitHub</div>
+      <div class="skill-tag"><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</div>
       <div class="skill-tag"><i class="fa-brands fa-java"></i> Java</div>
       <div class="skill-tag"><i class="fa-solid fa-chart-area"></i> MATLAB</div>
       <div class="skill-tag"><i class="fa-solid fa-database"></i> SQL</div>
@@ -538,6 +770,262 @@
     </div>
   </section>
 
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="cert-grid">
+
+      <div class="cert-card" onclick="openCertModal('Introduction to Cyber Security: Stay Safe Online', 'certificates/openlearn-cybersecurity.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span class="cert-date">Oct 2026</span>
+          </div>
+          <h3>Introduction to Cyber Security: Stay Safe Online</h3>
+          <div class="cert-issuer">The Open University · OpenLearn</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">24-Hour CPD Course</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Elements of AI (2 ECTS)', 'certificates/elements-of-ai.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-brain"></i>
+            <span class="cert-date">Sep 2026</span>
+          </div>
+          <h3>Elements of AI</h3>
+          <div class="cert-issuer">University of Helsinki &amp; MinnaLearn</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">2 ECTS Credits</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Critical Thinking in the AI Era', 'certificates/hp-critical-thinking.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-microchip"></i>
+            <span class="cert-date">Sep 2026</span>
+          </div>
+          <h3>Critical Thinking in the AI Era</h3>
+          <div class="cert-issuer">HP LIFE · HP Foundation</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">ID: 37027040...f918c1</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Agile Project Management', 'certificates/hp-agile-management.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span class="cert-date">Sep 2026</span>
+          </div>
+          <h3>Agile Project Management</h3>
+          <div class="cert-issuer">HP LIFE · HP Foundation</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">ID: d608252b...442966</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Introduction to Cybersecurity Awareness', 'certificates/hp-cybersecurity-awareness.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-lock"></i>
+            <span class="cert-date">Sep 2026</span>
+          </div>
+          <h3>Introduction to Cybersecurity Awareness</h3>
+          <div class="cert-issuer">HP LIFE · HP Foundation</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">ID: eddf6dda...e2843a</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Data Science & Analytics', 'certificates/hp-data-science.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span class="cert-date">Sep 2026</span>
+          </div>
+          <h3>Data Science &amp; Analytics</h3>
+          <div class="cert-issuer">HP LIFE · HP Foundation</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">ID: 4b1e7b6a...aaf5c8</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Understanding Artificial Intelligence', 'certificates/google-understanding-ai.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-brands fa-google"></i>
+            <span class="cert-date">Mar 2026</span>
+          </div>
+          <h3>Understanding Artificial Intelligence</h3>
+          <div class="cert-issuer">Google</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Educational Seminar</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Digital Skills & AI in Job Search', 'certificates/uop-digital-skills-ai.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-building-columns"></i>
+            <span class="cert-date">Nov 2025</span>
+          </div>
+          <h3>Digital Skills &amp; AI in Job Search</h3>
+          <div class="cert-issuer">University of Peloponnese · Career Office</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Certificate of Attendance</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Gemini Academy for Students', 'certificates/google-gemini-academy.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-brands fa-google"></i>
+            <span class="cert-date">Nov 2025</span>
+          </div>
+          <h3>Gemini Academy for Students</h3>
+          <div class="cert-issuer">Google</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Educational Seminar</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Build Your Generative AI Productivity Skills', 'certificates/linkedin-generative-ai.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-brands fa-linkedin"></i>
+            <span class="cert-date">Apr 2025</span>
+          </div>
+          <h3>Build Your Generative AI Productivity Skills</h3>
+          <div class="cert-issuer">Microsoft &amp; LinkedIn Learning</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Learning Path · 4h 51m</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Microsoft Azure AI Essentials Professional Certificate', 'certificates/linkedin-azure-ai-essentials.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-brands fa-microsoft"></i>
+            <span class="cert-date">Apr 2025</span>
+          </div>
+          <h3>Microsoft Azure AI Essentials Professional Certificate</h3>
+          <div class="cert-issuer">Microsoft &amp; LinkedIn Learning</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Professional Certificate</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Boost Productivity with AI', 'certificates/google-boost-productivity-ai.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-brands fa-google"></i>
+            <span class="cert-date">Mar 2025</span>
+          </div>
+          <h3>Boost Productivity with AI</h3>
+          <div class="cert-issuer">Grow with Google</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Online Seminar</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Understanding Machine Learning', 'certificates/google-understanding-ml.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-brands fa-google"></i>
+            <span class="cert-date">Mar 2025</span>
+          </div>
+          <h3>Understanding Machine Learning</h3>
+          <div class="cert-issuer">Grow with Google</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Online Seminar</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Microsoft Certified: Azure AI Fundamentals', 'certificates/microsoft-azure-ai-fundamentals.png')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-brands fa-microsoft"></i>
+            <span class="cert-date">Dec 2024</span>
+          </div>
+          <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+          <div class="cert-issuer">Microsoft</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Certification Badge</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+      <div class="cert-card" onclick="openCertModal('Univators 2.0 | Skilling Future Digital Innovators', 'certificates/codehub-univators.pdf')">
+        <div>
+          <div class="cert-header">
+            <i class="fa-solid fa-code"></i>
+            <span class="cert-date">Nov 2024</span>
+          </div>
+          <h3>Univators 2.0 | Skilling Future Digital Innovators</h3>
+          <div class="cert-issuer">Code.Hub &amp; University of the Peloponnese</div>
+        </div>
+        <div class="cert-footer">
+          <span class="cert-meta">Cert No: 24C015095</span>
+          <span class="cert-view-btn">View <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i></span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cert-verify">
+      <a href="https://www.linkedin.com/in/nikos-dimopoulos-487606310/details/certifications/" target="_blank">
+        Verify Credentials on LinkedIn <i class="fas fa-chevron-right" style="font-size: 11px;"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Certificate Popup Modal -->
+  <div class="modal-overlay" id="certModal" onclick="closeCertModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">Certificate</span>
+        <div class="modal-actions">
+          <a href="#" target="_blank" class="modal-open-link" id="modalFullLink">
+            Open File <i class="fa-solid fa-up-right-from-square" style="font-size: 11px;"></i>
+          </a>
+          <button class="modal-close" onclick="closeCertModal()" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
   <section id="contact">
     <h2>Let's Connect</h2>
     <p>I'm currently looking for new opportunities and collaborations.</p>
@@ -555,8 +1043,42 @@
   </section>
 
   <footer>
-    <p>© 2026 Nikos Dimopoulos. All rights reserved.</p>
+    <p>© 2026 Nikolaos Dimopoulos. All rights reserved.</p>
   </footer>
+
+  <script>
+    const modal = document.getElementById('certModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalFullLink = document.getElementById('modalFullLink');
+
+    function openCertModal(title, filePath) {
+      modalTitle.textContent = title;
+      modalFullLink.href = filePath;
+
+      const isPdf = filePath.toLowerCase().endsWith('.pdf');
+      if (isPdf) {
+        modalBody.innerHTML = `<iframe src="${filePath}#view=FitH" title="${title}"></iframe>`;
+      } else {
+        modalBody.innerHTML = `<img src="${filePath}" alt="${title}">`;
+      }
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertModal() {
+      modal.classList.remove('active');
+      modalBody.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeCertModal();
+      }
+    });
+  </script>
 
 </body>
 </html>
